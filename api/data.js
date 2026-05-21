@@ -2,10 +2,6 @@ let donations = []
 
 export default function handler(req, res) {
 
-    // =====================================
-    // ROBLOX AMBIL DATA
-    // =====================================
-
     if (req.method === "GET") {
 
         return res.status(200).json({
@@ -14,42 +10,27 @@ export default function handler(req, res) {
         })
     }
 
-    // =====================================
-    // SOCIABUZZ KIRIM DATA
-    // =====================================
-
     if (req.method === "POST") {
 
-        try {
+        const body = req.body || {}
 
-            const body = req.body || {}
+        const donator =
+            body.username ||
+            "Anonymous"
 
-            console.log(body)
+        const amount =
+            Number(body.amount) ||
+            0
 
-            const donator =
-                body.username ||
-                "Anonymous"
+        donations.unshift({
+            donator,
+            amount,
+            timestamp: Date.now()
+        })
 
-            const amount =
-                Number(body.amount) ||
-                0
-
-            donations.unshift({
-                donator: donator,
-                amount: amount,
-                timestamp: Date.now()
-            })
-
-            return res.status(200).json({
-                success: true
-            })
-
-        } catch (err) {
-
-            return res.status(500).json({
-                error: err.message
-            })
-        }
+        return res.status(200).json({
+            success: true
+        })
     }
 
     return res.status(405).json({
