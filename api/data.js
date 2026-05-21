@@ -24,14 +24,14 @@ export default function handler(req, res) {
 
             const body = req.body || {}
 
+            console.log(body)
+
             const donator =
-                body?.username ||
-                body?.data?.donator_name ||
+                body.username ||
                 "Anonymous"
 
             const amount =
-                Number(body?.price) ||
-                Number(body?.data?.amount_raw) ||
+                Number(body.amount) ||
                 0
 
             donations.unshift({
@@ -39,8 +39,6 @@ export default function handler(req, res) {
                 amount: amount,
                 timestamp: Date.now()
             })
-
-            console.log("Donation:", donator, amount)
 
             return res.status(200).json({
                 success: true
@@ -53,10 +51,6 @@ export default function handler(req, res) {
             })
         }
     }
-
-    // =====================================
-    // METHOD SALAH
-    // =====================================
 
     return res.status(405).json({
         error: "Method not allowed"
